@@ -50,6 +50,17 @@ const addOrUpdateStudent = async (payload) => {
     return rows[0];
 }
 
+const deleteStudentById = async (id) => {
+    const profileQuery = `DELETE FROM user_profiles WHERE user_id = $1`;
+    const profileQueryParams = [id];
+    await processDBRequest({ query: profileQuery, queryParams: profileQueryParams})
+
+    const query = `DELETE FROM users WHERE id = $1`;
+    const queryParams = [id];
+    const { rowCount } = await processDBRequest({ query, queryParams });
+    return rowCount;
+}
+
 const findStudentDetail = async (id) => {
     const query = `
         SELECT
@@ -117,5 +128,6 @@ module.exports = {
     addOrUpdateStudent,
     findStudentDetail,
     findStudentToSetStatus,
-    findStudentToUpdate
+    findStudentToUpdate,
+    deleteStudentById
 };
